@@ -1,0 +1,116 @@
+﻿<Window x:Class="CyberSecurityChatbotPOE.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cybersecurity Awareness Bot"
+        Height="650"
+        Width="900"
+        Background="#1E1E2F">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <TextBlock Text="🔐 Cybersecurity Awareness Bot"
+                   Foreground="White"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="10"/>
+
+        <!-- MAIN CONTENT AREA -->
+        <Grid Grid.Row="1">
+
+            <!-- CHAT MODE -->
+            <ListBox x:Name="ChatBox"
+                     Margin="10"
+                     Background="#2D2D44"
+                     Foreground="White"
+                     FontSize="14"/>
+
+            <!-- QUIZ MODE (hidden by default) -->
+            <StackPanel x:Name="QuizPanel"
+                        Visibility="Collapsed"
+                        Background="#2D2D44"
+                        Margin="10">
+
+                <TextBlock x:Name="QuizQuestionText"
+                           Foreground="White"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="10"/>
+
+                <RadioButton x:Name="OptionA"
+                             GroupName="Quiz"
+                             Foreground="White"
+                             Margin="5"/>
+
+                <RadioButton x:Name="OptionB"
+                             GroupName="Quiz"
+                             Foreground="White"
+                             Margin="5"/>
+
+                <RadioButton x:Name="OptionC"
+                             GroupName="Quiz"
+                             Foreground="White"
+                             Margin="5"/>
+
+                <RadioButton x:Name="OptionD"
+                             GroupName="Quiz"
+                             Foreground="White"
+                             Margin="5"/>
+
+                <Button Content="Submit Answer"
+                        Width="150"
+                        Margin="10"
+                        HorizontalAlignment="Left"
+                        Click="SubmitAnswer_Click"/>
+
+                <TextBlock x:Name="QuizResult"
+                           Foreground="Yellow"
+                           FontSize="16"
+                           Margin="10"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- INPUT AREA -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Margin="10">
+
+            <TextBox x:Name="UserInput"
+                     Width="500"
+                     Height="35"
+                     FontSize="14"
+                     Padding="5"/>
+
+            <Button Content="Send"
+                    Width="80"
+                    Margin="5"
+                    Click="Send_Click"/>
+
+            <Button Content="Quiz"
+                    Width="80"
+                    Margin="5"
+                    Click="Quiz_Click"/>
+
+            <Button Content="Tasks"
+                    Width="80"
+                    Margin="5"
+                    Click="Task_Click"/>
+
+            <Button Content="Log"
+                    Width="80"
+                    Margin="5"
+                    Click="Log_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>
